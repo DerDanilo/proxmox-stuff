@@ -16,7 +16,12 @@
 DEFAULT_BACK_DIR="/mnt/pve/media/backup"
 
 # number of backups to keep before overriding the oldest one
-MAX_BACKUPS=5
+# Default value can be overridden by setting environment variable before running prox_config_backup.sh
+#   example: MAX_BACKUPS=60 ./prox_config_backup.sh
+MAX_BACKUPS=${MAX_BACKUPS:-5}
+if ! [[ "$MAX_BACKUPS" =~ ^[0-9]+$ ]] || [[ "$MAX_BACKUPS" -lt 1 ]]; then
+    echo "Aborting because MAX_BACKUPS must be a positive integer, got '${MAX_BACKUPS}'" >&2 ; exit 1
+fi
 
 # Set to 'true' to backup /opt/* folder
 BACKUP_OPT_FOLDER=false
