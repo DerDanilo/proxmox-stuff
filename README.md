@@ -123,7 +123,7 @@ They can also be overridden via environment variables at runtime.
 | `MAX_BACKUPS` | `5` | Number of backups to keep per host |
 | `BACKUP_OPT_FOLDER` | `false` | Include `/opt/` in backup |
 | `HEALTHCHECKS` | `0` | Enable healthchecks.io ping (`1` = on) |
-| `HEALTHCHECKS_URL` | — | Your healthchecks.io check URL |
+| `HEALTHCHECKS_URL` | — | Ping URL of your check on [healthchecks.io](https://healthchecks.io), a self-hosted [Healthchecks](https://github.com/healthchecks/healthchecks) or a compatible service such as [Heartbell](https://heartbell.dev/?ref=derdanilo-proxmox-stuff). The script pings `/start` before the backup and `/<exit code>` when it ends |
 | `TMP_DIR` | `/var/tmp` | Directory for temporary files during backup |
 
 > [!NOTE]
